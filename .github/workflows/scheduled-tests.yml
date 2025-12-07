@@ -3,34 +3,33 @@ name: Scheduled Tests
 on:
   schedule:
     # Run every day at 2 AM UTC
-    - cron: '0 2 * * *'
+    - cron: "0 2 * * *"
   workflow_dispatch: # Allow manual triggering
 
 jobs:
   nightly-tests:
     name: Nightly Test Suite
     runs-on: ubuntu-latest
-    
-    steps:
-    - name: Checkout code
-      uses: actions/checkout@v4
-    
-    - name: Set up Python
-      uses: actions/setup-python@v5
-      with:
-        python-version: '3.11'
-        cache: 'pip'
-    
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
-    
-    - name: Run full test suite
-      run: |
-        pytest test_calculator.py -v --cov=app --cov-report=term-missing
-    
-    - name: Test summary
-      run: |
-        echo "✅ All nightly tests passed!"
 
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run full test suite
+        run: |
+          pytest test_calculator.py -v --cov=app --cov-report=term-missing
+
+      - name: Test summary
+        run: |
+          echo "✅ All nightly tests passed!"

@@ -3,7 +3,7 @@ Simple Calculator Application
 A basic calculator with arithmetic operations
 """
 
-
+ 
 class Calculator:
     """Simple calculator class with basic operations"""
     
@@ -25,6 +25,9 @@ class Calculator:
             raise ValueError("Cannot divide by zero")
         return a / b
 
+    def power(self, a: float, b: float) -> float:
+        """Raise a to the power of b"""
+        return a ** b
 
 def main():
     """Main function to demonstrate calculator usage"""
@@ -36,6 +39,7 @@ def main():
     print(f"10 - 5 = {calc.subtract(10, 5)}")
     print(f"10 * 5 = {calc.multiply(10, 5)}")
     print(f"10 / 5 = {calc.divide(10, 5)}")
+    print(f"10 ^ 5 = {calc.power(10, 5)}")
 
 
 if __name__ == "__main__":
